@@ -32,6 +32,23 @@ Alternatively copy one complete skill directory into your agent’s skills folde
 - [skills.sh](https://www.skills.sh/hypeprinter007-stack/anchor-agent-skills) — browse the nine skills and installation counts.
 - [ClawHub](https://clawhub.com/@hypeprinter007-stack) — install any published skill with `clawhub install @hypeprinter007-stack/anchor-screen-before-pay`, or list them with `clawhub search anchor-`.
 
+## Hermes, Claude Code and Codex
+
+Hermes does not read skills.sh or ClawHub. Add the repository as a tap, then install a skill by its full identifier:
+
+```sh
+hermes skills tap add hypeprinter007-stack/anchor-agent-skills
+hermes skills install hypeprinter007-stack/anchor-agent-skills/skills/screen-before-pay
+```
+
+Claude Code and Codex both install from the GitHub repository with the skills CLI:
+
+```sh
+npx skills@1.13.1 add hypeprinter007-stack/anchor-agent-skills --skill screen-before-pay -a claude-code -a codex --copy
+```
+
+The `--copy` flag writes skill files instead of symlinking them. Omit `-a` to install into every detected agent.
+
 Try: “What did my Base wallet spend on x402 in November, grouped by service? Show the price first. Do not pay.” Expect the agent to ask for a public wallet address and the reporting period if missing. It should select the summary, not the report.
 
 ## Payment and privacy
