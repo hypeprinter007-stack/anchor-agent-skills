@@ -27,6 +27,11 @@ npx skills@1.13.1 add hypeprinter007-stack/anchor-agent-skills --skill audit-age
 
 Alternatively copy one complete skill directory into your agent’s skills folder. Check for an existing skill with the same name before installing.
 
+## Other marketplaces
+
+- [skills.sh](https://www.skills.sh/hypeprinter007-stack/anchor-agent-skills) — browse the nine skills and installation counts.
+- [ClawHub](https://clawhub.com/@hypeprinter007-stack) — install any published skill with `clawhub install @hypeprinter007-stack/anchor-screen-before-pay`, or list them with `clawhub search anchor-`.
+
 Try: “What did my Base wallet spend on x402 in November, grouped by service? Show the price first. Do not pay.” Expect the agent to ask for a public wallet address and the reporting period if missing. It should select the summary, not the report.
 
 ## Payment and privacy
