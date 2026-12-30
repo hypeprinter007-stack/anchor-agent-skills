@@ -63,7 +63,8 @@ failed job may be refunded automatically (Base) or need manual refund (Solana/Ar
 - Summary first: total, count, top categories, window.
 - Merchant/recipient table, recurring services, daily trend.
 - Clear limits: reconstructed at request time, labels estimated, non-x402 excluded
-  unless included, partial data is not complete.
+  unless included. A busy range fails with 422 range_too_active; never present
+  a failed call as a partial total.
 - Only offer the paid report if the owner wants a signed artifact; do not order it
   automatically.
 
