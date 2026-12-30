@@ -6,7 +6,7 @@ description: "Audit an AI agent's Base wallet x402 spending: totals, by merchant
 # Where did my agent spend its money?
 
 Confirm the wallet and period before calling. The default window is the last 30
-days; use ISO `from`/`to` with an explicit timezone for a requested period. This
+days, and the sync endpoint is capped at **31 days**; use ISO `from`/`to` with an explicit timezone for a requested period. A longer range returns 422; use the async report. This
 is an audit, not a payment: the agent reads public chain data for a public wallet.
 
 The paid endpoints are:
@@ -32,8 +32,9 @@ the resource/amount/asset/network, and never retry an uncertain charge.
 ```
 
 Use `group_by: "recipient"` for merchant addresses and `"day"` for trends.
-`include_unfiltered: true` adds non-x402 transfers as `other_transfer`; leave it
-false for pure x402 spend. `truncated`/`partial` means a lower bound, not a total.
+`include_unfiltered: true` adds non-x402 transfers as `Other transfer` (capitalized); leave it
+false for pure x402 spend. A successful summary is complete for the scanned
+transfers; a busy range returns `422 range_too_active`, not a partial result.
 
 ## 2. Interpret
 
@@ -47,8 +48,10 @@ false for pure x402 spend. `truncated`/`partial` means a lower bound, not a tota
 ## 3. Offer the signed report
 
 For accounting or a third party, offer `POST /v1/ledger/report` ($0.35) with the
-same scope plus `format` (`markdown`, `csv`, or `both`) and `title`/`prepared_for`.
-It returns a job id; poll the status URL. On `DELIVERED`, the deliverable includes
+same scope plus `format` (`both` or `markdown` for a checkable report; `csv` is data
+without the same hash/signature/anchor artifact) and `title`/`prepared_for`.
+It returns a job id; poll the status URL. Stop on `UNKNOWN` and do not guess; a
+`FAILED` job may show `refund_tx` or `refund_pending: "manual"` (verify). On `DELIVERED`, the deliverable includes
 report URLs, `report_sha256`, an EIP-191 signature, and Base/Solana anchor txs.
 
 Explain that the report URLs are unguessable but public to anyone with the link,
