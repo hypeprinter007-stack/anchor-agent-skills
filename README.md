@@ -8,6 +8,7 @@ Check a USDC recipient before paying, reconcile a Base wallet, or timestamp a do
 |---|---|---:|
 | [screen-before-pay](skills/screen-before-pay/SKILL.md) | Screen a wallet before sending USDC | 0.005 USDC |
 | [audit-agent-spending](skills/audit-agent-spending/SKILL.md) | Where did my agent spend its USDC? | 0.01 USDC |
+| [audit-my-spending](skills/audit-my-spending/SKILL.md) | Owner's view: totals, recurring services, daily trend | 0.01 USDC (0.35 signed report only on request) |
 | [prove-document-existence](skills/prove-document-existence/SKILL.md) | Timestamp a document without uploading it | 0.005 USDC |
 | [verify-agent-decisions](skills/verify-agent-decisions/SKILL.md) | Check a signed decision receipt | Free |
 | [generate-expense-report](skills/generate-expense-report/SKILL.md) | Export a signed x402 expense report | 0.35 USDC |
@@ -29,7 +30,7 @@ Alternatively copy one complete skill directory into your agent’s skills folde
 
 ## Other marketplaces
 
-- [skills.sh](https://www.skills.sh/hypeprinter007-stack/anchor-agent-skills) — browse the nine skills and installation counts.
+- [skills.sh](https://www.skills.sh/hypeprinter007-stack/anchor-agent-skills) — browse the ten skills and installation counts.
 - [ClawHub](https://clawhub.com/@hypeprinter007-stack) — install any published skill with `clawhub install @hypeprinter007-stack/anchor-screen-before-pay`, or list them with `clawhub search anchor-`.
 
 ## Hermes, Claude Code and Codex
